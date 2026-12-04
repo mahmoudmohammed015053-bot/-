@@ -1,4 +1,4 @@
 {
-  "maintenance": false,
+  "maintenance": true,
   "backend": "https://flow-estate-municipal-scripting.trycloudflare.com"
 }
