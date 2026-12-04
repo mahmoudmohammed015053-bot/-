@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>MAHMOUD SOFTWARE — تحت الصيانة</title>
+<style>
+  :root {
+    --bg: #050814; --card: rgba(13,19,38,0.94); --border: rgba(56,189,248,0.28);
+    --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #13214a 0%, var(--bg) 65%);
+    color: var(--text); min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; padding: 20px; text-align: center;
+  }
+  .card {
+    position: relative; background: var(--card); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 24px;
+    padding: 32px 24px; max-width: 420px; width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+  }
+  .icon-ring {
+    width: 76px; height: 76px; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7);
+    box-shadow: 0 0 28px rgba(56,189,248,0.45);
+  }
+  .icon-ring span { font-size: 32px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35);
+    color: #f87171; font-size: 12px; font-weight: 800;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
+  h1 { font-size: 20px; font-weight: 900; margin-bottom: 10px; color: #fff; line-height: 1.5; }
+  p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 20px; }
+
+  a.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none; width: 100%;
+    padding: 14px 22px; background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff; border-radius: 999px; font-weight: 800; font-size: 15px;
+    box-shadow: 0 6px 20px rgba(34,197,94,0.35);
+  }
+
+  .or-divider {
+    display: flex; align-items: center; text-align: center;
+    margin: 16px 0; color: #cbd5e1; font-size: 13.5px; font-weight: 800;
+  }
+  .or-divider::before,
+  .or-divider::after {
+    content: ""; flex: 1; height: 1px; background: rgba(56,189,248,0.28);
+  }
+  .or-divider span {
+    padding: 2px 14px; background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.25); border-radius: 999px;
+    color: #38bdf8;
+  }
+
+  .copy-box {
+    padding: 13px; border-radius: 14px;
+    background: rgba(255,255,255,0.05); border: 1px dashed rgba(56,189,248,0.4);
+    font-size: 13px; color: #38bdf8; cursor: pointer; font-weight: bold;
+    line-height: 1.6;
+  }
+  .copy-hint {
+    display: block; font-size: 11px; color: var(--muted); font-weight: normal; margin-top: 4px;
+  }
+
+  .dev-box {
+    margin-top: 18px; padding: 14px; border-radius: 16px;
+    background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);
+    text-align: center;
+  }
+  .dev-title {
+    font-size: 14px; font-weight: 900; color: #f8fafc; margin-bottom: 5px;
+  }
+  .dev-sub {
+    font-size: 12.5px; color: #cbd5e1; line-height: 1.6;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0 12px; }
+  .brand { font-size: 11px; letter-spacing: 1.8px; color: #475569; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-ring"><span>🛠️</span></div>
+    <div class="status-pill"><span class="dot"></span><span>متوقفة مؤقتًا</span></div>
+    <h1>تم غلق الأداة مؤقتًا<br>لأغراض الصيانة والتحديث</h1>
+    <p>بنشتغل على تطوير الأداة وإضافة تحديثات جديدة. ترقب كل ما هو جديد من خلال الجروب.</p>
+
+    <a class="btn" href="https://chat.whatsapp.com/GthW10JiCpcK78t1XbzBYG?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+      <span>📣</span><span>انقر هنا لمتابعه كل جديد</span>
+    </a>
+
+    <div class="or-divider"><span>أو</span></div>
+
+    <div class="copy-box" onclick="copyLink()">
+      📋 اضغط هنا لنسخ رابط الجروب
+      <span class="copy-hint">انسخ الرابط والصقه في أي محادثة على واتساب واضغط عليه</span>
+    </div>
+
+    <div class="dev-box">
+      <div class="dev-title">👨‍💻 تواصل مع المطور</div>
+      <div class="dev-sub">للاستفسار أو المساعدة، تواصل مباشرة مع <strong>محمود (أدمن الجروب)</strong> على واتساب.</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="brand">MAHMOUD SOFTWARE</div>
+  </div>
+
+  <script>
+    function copyLink() {
+      const link = "https://whatsapp.com";
+      const msg = "✅ تم نسخ رابط الجروب!\n\n📌 طريقة الفتح:\n1. افتح تطبيق واتساب.\n2. الصق الرابط في أي محادثة واضغط عليه ليفتح الجروب فوراً.";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(link).then(() => alert(msg)).catch(() => prompt("انسخ الرابط من هنا:", link));
+      } else {
+        prompt("انسخ الرابط من هنا:", link);
+      }
+    }
+  </script>
+</body>
+</html>
