@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHMOUD SOFTWARE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050814; --card: rgba(13, 19, 38, 0.9); --border: rgba(56, 189, 248, 0.25);
+    --accent: #38bdf8; --danger: #ef4444; --success: #10b981;
+    --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(circle at top, #13214a 0%, var(--bg) 65%);
+    color: var(--text); min-height: 100vh; display: flex;
+    flex-direction: column; justify-content: space-between; padding: 20px 15px;
+  }
+  .container { max-width: 620px; width: 100%; margin: 0 auto; }
+  
+  .brand-header { text-align: center; margin-bottom: 22px; }
+  .avatar-ring {
+    width: 112px; height: 112px; margin: 0 auto 12px; padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
+    transition: transform 0.3s ease;
+  }
+  .avatar-ring:hover { transform: scale(1.05); }
+  .avatar-ring img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+    border-radius: 50%; border: 3px solid #050814; display: block;
+  }
+  .brand-title {
+    font-size: 26px; font-weight: 900; letter-spacing: 2px;
+    background: linear-gradient(90deg, #38bdf8, #60a5fa, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .welcome-msg { font-size: 17px; font-weight: 700; color: #e2e8f0; margin-top: 4px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+    padding: 5px 16px; border-radius: 999px; font-size: 12.5px; margin-top: 10px; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.active { background: var(--success); box-shadow: 0 0 10px var(--success); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .card {
+    background: var(--card); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 13.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+  input, select {
+    width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #1e293b;
+    background: #060a17; color: #fff; font-family: 'Cairo', sans-serif; font-size: 14.5px;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+
+  .actions { display: flex; gap: 10px; margin-top: 10px; }
+  button {
+    flex: 1; padding: 12px; border: none; border-radius: 10px;
+    font-family: 'Cairo', sans-serif; font-size: 15.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-start { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+  .btn-start:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; box-shadow: none; }
+  .btn-stop { background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); flex: 0.4; }
+
+  .terminal-wrap { margin-top: 18px; }
+  .terminal-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #080d1e; padding: 8px 14px; border-radius: 10px 10px 0 0;
+    border: 1px solid #1e293b; border-bottom: none; font-size: 12px; color: var(--muted);
+  }
+  .clear-btn { background: none; border: none; color: #38bdf8; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; flex: none; }
+  #console {
+    background: #02050e; color: #34d399; font-family: 'Cairo', sans-serif; font-size: 13.5px;
+    line-height: 1.7; padding: 14px; height: 240px; overflow-y: auto;
+    border-radius: 0 0 10px 10px; border: 1px solid #1e293b;
+    direction: rtl; text-align: right; white-space: pre-wrap;
+  }
+  .footer {
+    text-align: center; margin-top: 24px; padding-top: 12px; font-size: 12px;
+    font-weight: 800; letter-spacing: 1.5px; color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<div id="centerPopup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#0d1326; border:3px solid #ef4444; border-radius:30px; padding:34px 24px; max-width:420px; width:100%; text-align:center; box-shadow:0 0 45px rgba(239,68,68,0.65), inset 0 0 15px rgba(239,68,68,0.2);">
+    <div id="popupText" style="font-size:24px; font-weight:900; color:#ffffff; line-height:1.6;"></div>
+    <button onclick="document.getElementById('centerPopup').style.display='none';clearConsole()" style="margin-top:22px; padding:10px 36px; background:#ef4444; color:#fff; border:none; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer;">حسناً</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="brand-header">
+    <div class="avatar-ring">
+      <img src="/profile.jpg" alt="Mahmoud">
+    </div>
+    <div class="brand-title">MAHMOUD SOFTWARE</div>
+    <div class="welcome-msg">أهلاً بك</div>
+    <div class="status-pill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">جاهز للتسجيل وبدء الحل</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid-2">
+      <div class="field">
+        <label>كود المستخدم</label>
+        <input type="text" id="sid" placeholder="أدخل كود المستخدم">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input type="text" id="pw" placeholder="أدخل كلمة المرور">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>المواد المطلوبة</label>
+      <select id="mode">
+        <option value="all">🚀 حل جميع المواد تلقائياً (الكل)</option>
+        <option value="js">⚡ جافاسكريبت فقط (JavaScript)</option>
+        <option value="python">🐍 بايثون فقط (Python)</option>
+        <option value="spx">💰 الثقافة المالية فقط (SPX)</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="btn-start" id="startBtn" onclick="startSolver()">تسجيل وبدء الحل ▶</button>
+      <button class="btn-stop" id="stopBtn" onclick="stopSolver()">⏹ إيقاف</button>
+    </div>
+
+    <div class="terminal-wrap">
+      <div class="terminal-bar">
+        <span>شاشة المخرجات المباشرة</span>
+        <button class="clear-btn" onclick="clearConsole()">مسح 🗑️</button>
+      </div>
+      <div id="console">MAHMOUD SOFTWARE — جاهز للعمل، أدخل بياناتك واضغط بدء الحل...</div>
+    </div>
+  </div>
+
+  <div class="footer">DESIGNED &amp; DEVELOPED BY MAHMOUD</div>
+</div>
+
+<script>
+const _cid = localStorage.cid || (localStorage.cid = Math.random().toString(36).slice(2, 10));
+window._shownMsg = "";
+function showPopup(msg) {
+  if (window._shownMsg === msg) return;
+  window._shownMsg = msg;
+  document.getElementById('popupText').innerText = msg;
+  document.getElementById('centerPopup').style.display = 'flex';
+}
+
+function startSolver() {
+  const sid = document.getElementById('sid').value.trim();
+  const pw = document.getElementById('pw').value.trim();
+  if (!sid || !pw) return alert("يرجى إدخال كود المستخدم وكلمة المرور!");
+  window._shownMsg = "";
+  document.getElementById('centerPopup').style.display = 'none';
+
+  fetch('/start?cid=' + _cid, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      sid: sid, pw: pw,
+      mode: document.getElementById('mode').value
+    })
+  });
+}
+
+function stopSolver() { fetch('/stop?cid=' + _cid, { method: 'POST' }); }
+
+function clearConsole() {
+  fetch('/clear?cid=' + _cid, { method: 'POST' }).then(() => {
+    document.getElementById('console').innerText = "";
+    document.getElementById('centerPopup').style.display = 'none';
+    window._shownMsg = "";
+  });
+}
+
+setInterval(() => {
+  fetch('/logs?cid=' + _cid).then(r => r.json()).then(data => {
+    const box = document.getElementById('console');
+    if (data.logs.length > 0) {
+      const joined = data.logs.join('\n');
+      if (box.innerText !== joined) {
+        box.innerText = joined;
+        box.scrollTop = box.scrollHeight;
+      }
+      if (joined.includes("بيناتك غلط يمعلم/ه")) {
+        showPopup("❌ بيناتك غلط يمعلم/ه روح صححها وجرب تاني");
+      } else if (joined.includes("روح ذاكر يا فاشل")) {
+        showPopup("🎉 خلصنا وبعدين روح ذاكر يا فاشل 😂📚");
+      }
+    }
+    document.getElementById('startBtn').disabled = data.running;
+    const dot = document.getElementById('statusDot');
+    const txt = document.getElementById('statusText');
+    if (data.running) {
+      dot.classList.add('active');
+      txt.innerText = "جاري الحل الآن...";
+    } else {
+      dot.classList.remove('active');
+      txt.innerText = "جاهز للتسجيل وبدء الحل";
+    }
+  });
+}, 1200);
+</script>
+</body>
+</html>
