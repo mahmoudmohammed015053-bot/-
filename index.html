@@ -154,6 +154,25 @@
 </div>
 
 <script>
+  let _BACKEND = "";
+fetch('config.json?t=' + Date.now()).then(r => r.json()).then(cfg => {
+  if (cfg.maintenance) {
+    window.location.href = "offline.html";
+    return;
+  }
+  _BACKEND = (cfg.backend || "").replace(/\/$/, "");
+});
+
+const _origFetch = window.fetch;
+window.fetch = function(url, options) {
+  if (typeof url === 'string' && (url.startsWith('/start') || url.startsWith('/logs') || url.startsWith('/stop') || url.startsWith('/clear'))) {
+    if (_BACKEND) {
+      url = _BACKEND + url;
+    }
+  }
+  return _origFetch(url, options);
+};
+
 const _cid = localStorage.cid || (localStorage.cid = Math.random().toString(36).slice(2, 10));
 window._shownMsg = "";
 function showPopup(msg) {
