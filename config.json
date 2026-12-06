@@ -1,4 +1,4 @@
 {
-  "maintenance": false,
+  "maintenance": true,
   "backend": "https://aspect-promising-download-coleman.trycloudflare.com"
 }
