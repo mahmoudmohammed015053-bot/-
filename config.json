@@ -1,4 +1,4 @@
 {
-  "maintenance": false,
-  "backend": "https://incidence-province-most-postcards.trycloudflare.com"
+  "maintenance": true,
+  "backend": ""
 }
