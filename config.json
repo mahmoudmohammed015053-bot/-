@@ -1,4 +1,4 @@
 {
-  "maintenance": true,
-  "backend": ""
+  "maintenance": false,
+  "backend": "https://kid-saskatchewan-propose-sight.trycloudflare.com"
 }
